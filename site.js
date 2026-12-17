@@ -25,6 +25,24 @@ const demos = [
   ['core','Listening','“Did you hear me?”','Watch the Galaxy change shape as AURA listens, thinks and speaks.'],
   ['themes','Appearance','“Can I change the look?”','Preview the Aurora, Bonsai and Black hole cores in the same space where you talk to AURA.']
 ];
+const context = {
+  cinema:'Uses the cinematic dashboard with navigation and music enabled.',
+  phone:'Uses a connected calendar on the phone.',
+  voice:'Requires a compatible light connected to AURA.',
+  answer:'Uses readings from a home energy meter and solar inverter.',
+  car:'Uses a compatible car display with a route in progress.',
+  approval:'The example shows a request to remove old backups.',
+  setup:'You sign in with the service and choose what to share.',
+  board:'The activity view reflects the models and tools in use.',
+  core:'The same core responds to different stages of a conversation.',
+  themes:'You can try a look before applying it.'
+};
+document.querySelectorAll('[data-scene]').forEach(link => {
+  link.addEventListener('click', () => {
+    const i = demos.findIndex(([key])=>key===link.dataset.scene);
+    if (i>=0) choose(i);
+  });
+});
 const pad = n => String(n).padStart(2,'0');
 function icon(button, playing, label) {
   button.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + label);
@@ -34,7 +52,7 @@ function playback() {
   const pageOpen = !document.hidden;
   document.documentElement.classList.toggle('still', !animated);
   if (visibleSky && animated && pageOpen) {
-    if (!sky.hasAttribute('src')) sky.src = 'media/spiral'+format;
+    if (!sky.hasAttribute('src')) sky.src = (matchMedia('(max-width: 760px)').matches ? 'media/compact' : 'media/spiral') + format + '?v=2';
     sky.play().catch(error => {
       if (error.name !== 'AbortError') {
         animated = false;
@@ -44,7 +62,7 @@ function playback() {
   } else sky.pause();
   icon($('#motion'),animated,'animation');
   if (runDemo && visibleDemo && pageOpen) {
-    if (!clip.hasAttribute('src')) clip.src = 'media/' + demos[index][0] + format;
+    if (!clip.hasAttribute('src')) clip.src = 'media/' + demos[index][0] + format + '?v=2';
     clip.play().catch(error => {
       if (error.name !== 'AbortError') icon(play,false,'demo');
     });
@@ -56,10 +74,11 @@ function choose(i) {
   $('#number').textContent = pad(index+1)+' / '+demos.length;
   $('h3').textContent = heading;
   $('#description p').textContent = description;
+  $('#needs').textContent = context[file];
   Array.from($('.chooser').children).forEach((tab,j) => tab.setAttribute('aria-pressed', j===index));
   clip.pause();
   clip.removeAttribute('src');
-  clip.poster = 'media/'+file+'.jpg';
+  clip.poster = 'media/'+file+'.jpg?v=2';
   clip.load();
   $('progress').value = 0;
   screenBox.classList.toggle('portrait',file==='phone');
@@ -129,7 +148,7 @@ const designs = ['Galaxy','Black hole','Bonsai','Aurora','Reactor','Geode','Möb
 designs.forEach((name,i)=>{
   const item = document.createElement('button');
   const art = new Image(288,288);
-  art.src = 'cores/'+name.toLowerCase().replace('ö','o').replace(' ','-')+'.webp';
+  art.src = 'cores/'+name.toLowerCase().replace('ö','o').replace(' ','-')+'.webp?v=2';
   art.loading = 'lazy';
   art.alt = '';
   item.append(art, name);

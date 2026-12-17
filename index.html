@@ -13,8 +13,8 @@
   <meta property="og:image" content="https://autonomousura.github.io/media/spiral.jpg">
   <link rel="icon" href="mark.svg">
   <link rel="preload" href="fonts/sora-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="site.js?v=2" defer></script>
 </head>
 <body id="top">
 <a href="#in-action" class="skip">Skip to recordings</a>
@@ -26,14 +26,14 @@
 </svg>
 <header class="wrap">
   <a class="brand" href="#top" aria-label="AURA home"><img src="mark.svg" alt="" width="38" height="38">AURA</a>
-  <nav aria-label="Main"><a href="#in-action">In action</a><a href="#cores">Cores</a><a href="#about">About</a></nav>
+  <nav aria-label="Main"><a href="#tour">Tour</a><a href="#in-action">In action</a><a href="#cores">Cores</a><a href="#about">About</a></nav>
   <a class="external" href="https://www.youtube.com/watch?v=8Au24ALXYPw" target="_blank" rel="noopener noreferrer">YouTube <svg aria-hidden="true"><use href="#arrow"/></svg></a>
 </header>
 <main>
   <section class="hero" aria-label="Introducing AURA">
     <canvas aria-hidden="true" id="dust"></canvas>
     <div class="galaxy" aria-hidden="true">
-      <video id="sky" loop muted playsinline preload="none" poster="media/spiral.jpg"></video>
+      <video id="sky" loop muted playsinline preload="none" poster="media/spiral.jpg?v=2"></video>
     </div>
     <div class="intro wrap">
       <h1>
@@ -50,8 +50,54 @@
       </div>
     </div>
     <div class="rail wrap">
-      <a href="#in-action" class="eyebrow"><i aria-hidden="true"></i> Scroll to explore</a>
+      <a href="#tour" class="eyebrow"><i aria-hidden="true"></i> Scroll to explore</a>
       <button id="motion" class="eyebrow" aria-label="Pause animation"><span>Galaxy</span><svg aria-hidden="true"><use href="#pause"/></svg></button>
+    </div>
+  </section>
+  <section id="tour" class="wrap chapter">
+    <div class="label eyebrow">Product tour</div>
+    <h2>A day with <em>AURA.</em></h2>
+    <p class="lead">Ask by voice or text. AURA can check your calendar, use your connected devices and show the answer where you need it. Choose a moment to see it happen.</p>
+    <div class="journey">
+      <svg class="horizon" aria-hidden="true" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="skyline">
+            <stop stop-color="#fa916c"/><stop offset=".14" stop-color="#e9a8ae"/><stop offset=".45" stop-color="#ac9fea"/>
+            <stop offset=".74" stop-color="#7462a4"/><stop offset="1" stop-color="#362b57"/>
+          </linearGradient>
+          <linearGradient id="fade" x2="0" y2="1"><stop/><stop offset=".82" stop-color="white"/></linearGradient>
+          <mask id="fading"><rect width="1200" height="260" fill="url(#fade)"/></mask>
+          <radialGradient id="daybreak"><stop stop-color="#ffe3ab"/><stop offset="1" stop-color="#fc9662" stop-opacity="0"/></radialGradient>
+          <pattern id="windows" width="7" height="9" patternUnits="userSpaceOnUse">
+            <path d="M1 1h2v3H1z" fill="#fbceaa" opacity=".65"/>
+          </pattern>
+        </defs>
+        <g mask="url(#fading)">
+          <rect width="1200" height="260" fill="url(#skyline)" opacity=".56"/>
+          <circle cx="142" cy="169" r="135" fill="url(#daybreak)"/>
+          <circle cx="142" cy="169" r="22" fill="#fff1ca"/>
+        </g>
+        <g fill="#e7e2ff">
+          <path d="M1050 56a17 17 0 1 0 19 23 19 19 0 0 1-19-23"/>
+          <path d="M912 45v8m-4-4h8m221 65v9m-4-5h8M817 104v5m-3-2h6m298-78v8m-4-4h8M651 65v6m-3-3h6" stroke="#e7e2ff" opacity=".7"/>
+          <path d="M0 166C234 15 690 -17 1200 92" fill="none" stroke="#e7e2ff" stroke-dasharray="1 5" stroke-linecap="round" opacity=".42"/>
+        </g>
+        <path d="M0 158 57 174 94 171 129 185 199 153 222 157 286 129 307 145 369 167 474 162 492 169 561 148 588 155 655 125 742 162 780 154 859 179 906 169 974 179 1066 132 1099 144 1200 116V260H0" fill="#191529" opacity=".55"/>
+        <path d="M0 193 51 172 96 183 144 188 226 171 311 187 417 164 474 178 532 173 610 189 743 164 833 181 975 151 1062 175 1160 164 1200 147V260H0" fill="#100f1e"/>
+        <path d="M338 204v-42h24v-9h13v9h24v38m18 0v-56h13v-36h20v52h17v32m25 8v-69h19v69m11 0v-45h27v45" fill="#0b0a15"/>
+        <path d="M433 124h13v46h-13zm63 16h12v31h-12zm-150 27h22v18h-22zm178-10h19v25h-19z" fill="url(#windows)"/>
+        <path d="M1007 198v-44l40-25 36 22v47m5 0v-33l20-11 25 13v31" fill="#080711"/>
+        <path d="M1024 160h15v12h-15zm21 0h9v12h-9zm56 11h12v10h-12z" fill="#dfac89"/>
+        <path d="M0 189Q180 177 319 192T630 189T918 196T1200 181V260H0" fill="#05050b"/>
+        <path d="M471 248Q473 231 696 220T705 199T753 182" fill="none" stroke="url(#skyline)" stroke-width="2" opacity=".8"/>
+        <path class="road" d="M473 249Q476 232 696 220T705 199T753 182" pathLength="100" fill="none" stroke="#fff6e9" stroke-width="2"/>
+      </svg>
+      <div class="moments">
+        <a href="#in-action" data-scene="phone"><span>Morning</span><strong>See your day</strong>Check meetings and dinner plans before leaving home.</a>
+        <a href="#in-action" data-scene="approval"><span>At your desk</span><strong>Review a change</strong>See what a cleanup would remove before approving it.</a>
+        <a href="#in-action" data-scene="cinema"><span>On the road</span><strong>Check your ETA</strong>Keep the next turn and the current track in view.</a>
+        <a href="#in-action" data-scene="voice"><span>Back home</span><strong>Set the lights</strong>Ask for the den lamp at sixty percent and see the result.</a>
+      </div>
     </div>
   </section>
   <section class="wrap chapter" id="in-action">
@@ -66,10 +112,11 @@
         <div aria-live="polite" aria-atomic="true" id="description">
           <h3>“How long until we get there?”</h3>
           <p>AURA keeps the next turn and your music in view while you ask about your arrival time.</p>
+          <p id="needs"></p>
         </div>
       </div>
       <div class="screen" id="screen">
-        <video id="clip" playsinline muted loop poster="media/cinema.jpg" preload="none" aria-describedby="description"></video>
+        <video id="clip" playsinline muted loop poster="media/cinema.jpg?v=2" preload="none" aria-describedby="description"></video>
         <div class="controls">
           <button id="play" aria-label="Play demo"><svg aria-hidden="true"><use href="#triangle"/></svg></button>
           <progress aria-label="Demo progress" max="100" value="0"></progress>
@@ -95,11 +142,36 @@
   </section>
   <section class="chapter wrap" id="about">
     <div class="label eyebrow">03 &nbsp; / &nbsp; About</div>
-    <h2>Meet <em>AURA.</em></h2>
-    <div>
-      <p>AURA is a voice and text assistant. Ask about your day on your phone, see how much power your home used on your computer, or get directions in the car.</p>
-      <p>Choose your AI model and the accounts you connect. When an action needs approval, you can review what will change and decide whether to go ahead.</p>
+    <div class="questions">
+      <h2>About <em>AURA.</em></h2>
+      <p>Use it for a quick answer or ask it to put several tools to work on one task. What it can do depends on the device, the model and the access you give it.</p>
       <a class="more" href="https://www.youtube.com/watch?v=8Au24ALXYPw" target="_blank" rel="noopener noreferrer">Watch the reveal on YouTube <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="answers">
+      <details open>
+        <summary>What can I ask AURA to do?</summary>
+        <p>Try “Find the confirmation email and check the departure time.” AURA can use connected tools together. You can review the steps and change the plan before it runs.</p>
+        <a class="more" href="#in-action" data-scene="setup">Explore connections <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </details>
+      <details>
+        <summary>Where can I use it?</summary>
+        <p>Use the console on your computer, ask a question on an Android phone or bring directions and music to a compatible car display. The cinematic dashboard lets you move the core and choose which widgets stay visible.</p>
+        <a class="more" href="#in-action" data-scene="car">See the dashboard <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </details>
+      <details>
+        <summary>Can AURA see my screen?</summary>
+        <p>On a supported desktop you can share a view and ask about what’s on it. The selected model can see what you share. Keep sensitive windows out of view and stop sharing when you’re done.</p>
+      </details>
+      <details>
+        <summary>Can I use a local model?</summary>
+        <p>Yes. You can choose a local model on supported hardware. Connected services still need access to their own accounts, and a cloud model receives the requests you send to it.</p>
+        <a class="more" href="#in-action" data-scene="board">See model activity <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </details>
+      <details>
+        <summary>What happens before an action runs?</summary>
+        <p>Permissions vary by tool. When a request needs approval, AURA shows the proposed action and its impact. You can decline, ask why or confirm. Some changes can’t be undone.</p>
+        <a class="more" href="#in-action" data-scene="approval">See an approval <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </details>
     </div>
   </section>
 </main>
