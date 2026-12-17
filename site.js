@@ -11,6 +11,10 @@ const duration = $('#duration');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const dataSaver = navigator.connection?.saveData;
 let animated = !reduce.matches && !dataSaver;
+const orb = $('#orb-film');
+const orbButton = $('#orb-play');
+let visibleOrb = false;
+let runOrb = animated;
 let runDemo = animated;
 let index = 0;
 let visibleSky = false;
@@ -70,6 +74,12 @@ function playback() {
       if (error.name !== 'AbortError') icon(play,false,'demo');
     });
   } else clip.pause();
+  if (runOrb && visibleOrb && pageOpen) {
+    if (!orb.hasAttribute('src')) orb.src = 'media/orb' + format;
+    orb.play().catch(error => {
+      if (error.name !== 'AbortError') icon(orbButton,false,'phone preview');
+    });
+  } else orb.pause();
 }
 function choose(i) {
   index = (i + demos.length) % demos.length;
@@ -113,6 +123,9 @@ screenBox.ontouchend = event => {
   if (Math.abs(dx)>60 && Math.abs(dx)>2*Math.abs(dy)) choose(index+(dx<0?1:-1));
   touch = null;
 };
+orbButton.onclick = () => { runOrb = orb.paused; playback(); };
+orb.onplay = () => icon(orbButton,true,'phone preview');
+orb.onpause = () => icon(orbButton,false,'phone preview');
 play.onclick = () => { runDemo = clip.paused; playback(); };
 clip.onplay = () => icon(play,true,'demo');
 clip.onpause = () => icon(play,false,'demo');
@@ -151,12 +164,13 @@ document.addEventListener('fullscreenchange',fullLabel);
 document.addEventListener('keydown',e=>{
   if (e.key==='Escape') { screenBox.classList.remove('expanded'); fullLabel(); }
 });
-$('#motion').onclick = () => { animated = !animated; runDemo = animated; playback(); };
-reduce.addEventListener('change',()=>{ animated = !reduce.matches && !dataSaver; runDemo = animated; playback(); });
+$('#motion').onclick = () => { animated = !animated; runOrb = runDemo = animated; playback(); };
+reduce.addEventListener('change',()=>{ animated = !reduce.matches && !dataSaver; runOrb = runDemo = animated; playback(); });
 document.addEventListener('visibilitychange',playback);
 const watch = new IntersectionObserver(entries => {
   for (const item of entries) {
     if (item.target === sky) visibleSky = item.isIntersecting;
+    else if (item.target === orb) visibleOrb = item.isIntersecting;
     else if (item.target === screenBox) visibleDemo = item.isIntersecting;
     else if (item.isIntersecting) {
       item.target.classList.add('enter');
@@ -165,7 +179,7 @@ const watch = new IntersectionObserver(entries => {
   }
   playback();
 });
-[sky,screenBox,...document.querySelectorAll('.chapter')].forEach(el=>watch.observe(el));
+[sky,screenBox,orb,...document.querySelectorAll('.chapter')].forEach(el=>watch.observe(el));
 choose(0);
 window.addEventListener('hashchange', () => {
   if (location.hash === '#cinema' && index !== 0) choose(0);

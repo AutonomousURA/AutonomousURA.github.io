@@ -27,8 +27,8 @@
   <meta name="twitter:image:alt" content="AURA, a personal AI assistant for your phone, home and car, beside its luminous spiral galaxy.">
   <link rel="icon" href="mark.svg">
   <link rel="preload" href="fonts/sora-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="site.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="site.js?v=5" defer></script>
 </head>
 <body id="top">
 <a href="#in-action" class="skip">Skip to recordings</a>
@@ -40,7 +40,7 @@
 </svg>
 <header class="wrap">
   <a class="brand" href="#top" aria-label="AURA home"><img src="mark.svg" alt="" width="38" height="38">AURA</a>
-  <nav aria-label="Main"><a href="#tour">Tour</a><a href="#in-action">In action</a><a href="#cores">Cores</a><a href="#about">About</a></nav>
+  <nav aria-label="Main"><a href="#tour">Tour</a><a href="#in-action">In action</a><a href="#phone">Phone</a><a href="#cores">Cores</a><a href="#about">About</a></nav>
   <a class="external" href="https://www.youtube.com/watch?v=8Au24ALXYPw" target="_blank" rel="noopener noreferrer">YouTube <svg aria-hidden="true"><use href="#arrow"/></svg></a>
 </header>
 <main>
@@ -143,8 +143,27 @@
     <p class="fine">Recorded in the AURA interface with simulated devices and sample data. All demos are silent.</p>
     <noscript><p><a href="media/cinema.mp4?v=3">Play the dashboard recording</a></p></noscript>
   </section>
+  <section id="phone" class="wrap chapter" aria-labelledby="phone-title">
+    <div class="phone-intro">
+      <div class="label eyebrow">02 &nbsp; / &nbsp; On Android</div>
+      <h2 id="phone-title">Ask without<br><em>switching apps.</em></h2>
+      <p class="lead">Give AURA permission to appear over other apps. Tap the orb to open a conversation, read a reply or catch a change of plans.</p>
+    </div>
+    <figure class="handset">
+      <div class="glass">
+        <video id="orb-film" loop muted playsinline preload="none" poster="media/orb.jpg" width="780" height="1688" aria-hidden="true"></video>
+        <button id="orb-play" aria-label="Play phone preview"><svg aria-hidden="true"><use href="#triangle"/></svg></button>
+      </div>
+      <figcaption>Android overlay · Sample train update<span class="sr">. The orb expands to show the 10:40 departure. A notice changes the platform from 6 to 8.</span></figcaption>
+    </figure>
+    <div class="phone-local">
+      <h3>Offline on GrapheneOS</h3>
+      <p>Chat with a model on your phone, save notes and manage tasks without a server or Google Play. AURA Local leaves out the internet permission entirely.</p>
+      <p>Using the connected app? GrapheneOS lets you turn off its <a href="https://grapheneos.org/features#network-permission-toggle" rel="noopener noreferrer" target="_blank">Network permission</a>. This also blocks your home server and wireless car connections.</p>
+    </div>
+  </section>
   <section id="cores" class="wrap chapter">
-    <div class="label eyebrow">02 &nbsp; / &nbsp; Cores</div>
+    <div class="label eyebrow">03 &nbsp; / &nbsp; Cores</div>
     <h2>Choose your <em>core.</em></h2>
     <p class="lead">The core is the part of AURA you see listening, thinking and speaking. Pick a design to watch it respond, or choose a moment to hold it still.</p>
     <div id="gallery" aria-label="Core designs"></div>
@@ -170,7 +189,7 @@
     <a class="more" href="#in-action" id="preview">See cores in motion <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </section>
   <section class="chapter wrap" id="about">
-    <div class="label eyebrow">03 &nbsp; / &nbsp; About</div>
+    <div class="label eyebrow">04 &nbsp; / &nbsp; About</div>
     <div class="questions">
       <h2>About <em>AURA.</em></h2>
       <p>Use it for a quick answer or ask it to put several tools to work on one task. What it can do depends on the device, the model and the access you give it.</p>
