@@ -320,3 +320,20 @@ footer{flex-wrap:wrap;gap:10px}
  .handset{grid-area:auto;width:min(94%,324px)}
  .phone-local{margin:0}
 }
+
+/* Compatibility */
+#devices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.19fr);gap:7%}
+#devices>div{align-self:start;position:sticky;top:10vh}
+.platforms{margin:0}
+.platforms>div+div{padding-top:30px;margin-top:32px;border-top:1px solid var(--line)}
+.platforms dt{display:flex;align-items:center;gap:14px;font-size:clamp(20px,2vw,32px);letter-spacing:-.05em;font-weight:400;line-height:1.3}
+.platforms dt svg{width:26px;height:26px;color:var(--accent);stroke-width:1.25;flex:none}
+.platforms dd{margin:13px 0 0 40px;color:var(--soft);font-size:clamp(15px,1.11vw,18px);line-height:1.68;font-weight:300}
+.platforms strong{font-weight:400;color:var(--text)}
+.platforms a,#about .answers p a{color:var(--accent);text-decoration:underline;text-underline-offset:.22em}
+@media(max-width:860px){
+ #devices{grid-template-columns:1fr;gap:44px}
+ #devices>div{position:static}
+ .platforms dd{margin-left:0}
+}
+@media(max-width:400px){.rail a{gap:8px;letter-spacing:.09em}}

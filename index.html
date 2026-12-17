@@ -27,7 +27,7 @@
   <meta name="twitter:image:alt" content="AURA, a personal AI assistant for your phone, home and car, beside its luminous spiral galaxy.">
   <link rel="icon" href="mark.svg">
   <link rel="preload" href="fonts/sora-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
   <script src="site.js?v=6" defer></script>
 </head>
 <body id="top">
@@ -64,9 +64,40 @@
       </div>
     </div>
     <div class="rail wrap">
-      <a href="#tour" class="eyebrow"><i aria-hidden="true"></i> Scroll to explore</a>
+      <a href="#devices" class="eyebrow"><i aria-hidden="true"></i> Check compatibility</a>
       <button id="motion" class="eyebrow" aria-label="Pause animation"><span>Galaxy</span><svg aria-hidden="true"><use href="#pause"/></svg></button>
     </div>
+  </section>
+  <section id="devices" class="wrap chapter" aria-labelledby="devices-title">
+    <div>
+      <div class="label eyebrow">Compatibility</div>
+      <h2 id="devices-title">Where can I<br> <em>use AURA?</em></h2>
+    </div>
+    <dl class="platforms">
+      <div>
+        <dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 19h2"/></svg>Android</dt>
+        <dd><strong>Android 13 or later</strong> for the companion app, including car projection. The standard build is for ARM64. The Compatible edition also supports ARMv7 and x86-64.</dd>
+        <dd><strong>Android 10 or later</strong> for AURA Local. Chat, notes and tasks work offline. This edition has no car connection.</dd>
+        <dd>Both support GrapheneOS on compatible devices. There’s no native iPhone app.</dd>
+      </div>
+      <div>
+        <dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M9 21h6m-3-4v4"/></svg>Windows, macOS and Linux</dt>
+        <dd>Open the portable desktop app in a current version of <strong>Chrome or Edge</strong>. Debian-compatible Linux systems on x86-64 also have a native installer.</dd>
+        <dd>For a connected setup, open the web console in your browser.</dd>
+      </div>
+      <div id="smart-home">
+        <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 11 10-9 10 9M5 9v12h14V9M10 21v-7h4v7"/></svg>Smart home</dt>
+        <dd><strong>With Home Assistant</strong>, AURA can dim lights, switch plugs, adjust thermostats, move blinds and read sensors. Pair devices in Home Assistant first. Zigbee needs a coordinator. Matter needs a Matter server and, for Thread devices, a Thread border router.</dd>
+        <dd><strong>Direct connections</strong> include Philips Hue through a Hue Bridge, WLED, Google Cast and MQTT through a broker. MQTT discovery also supports Tasmota and Shelly Gen2 switches.</dd>
+        <dd>Home control needs a connected AURA setup. Available actions depend on what each device exposes. <a href="https://www.home-assistant.io/integrations/" target="_blank" rel="noopener noreferrer">Find a Home Assistant integration</a></dd>
+      </div>
+      <div id="car-displays">
+        <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 2-5q.5-1 2-1h8q1.5 0 2 1l2 5m-16 0h16l2 3v4H2v-4ZM4 18v2m16-2v2M5 14h2m10 0h2"/></svg>Car displays</dt>
+        <dd>Use the Android companion with a factory or aftermarket receiver that supports <strong>wireless Android Auto</strong>. Pair over Bluetooth and keep Wi-Fi on.</dd>
+        <dd>Check your exact model year, trim or receiver manual for the word “wireless.” USB-only Android Auto, CarPlay alone and Bluetooth audio alone won’t put AURA on the display.</dd>
+        <dd>Support varies by receiver. <a href="https://support.google.com/androidauto/answer/6348019?hl=en" target="_blank" rel="noopener noreferrer">Check wireless requirements</a></dd>
+      </div>
+    </dl>
   </section>
   <section id="tour" class="wrap chapter">
     <div class="label eyebrow">Product tour</div>
@@ -110,7 +141,7 @@
         <a href="#in-action" data-scene="phone"><span>Morning</span><strong>See your day</strong>Check meetings and dinner plans before leaving home.</a>
         <a href="#in-action" data-scene="approval"><span>At your desk</span><strong>Review a change</strong>See what a cleanup would remove before approving it.</a>
         <a href="#in-action" data-scene="cinema"><span>On the road</span><strong>Check your ETA</strong>Keep the next turn and the current track in view.</a>
-        <a href="#in-action" data-scene="voice"><span>Back home</span><strong>Set the lights</strong>Ask for the den lamp at sixty percent and see the result.</a>
+        <a href="#in-action" data-scene="voice"><span>Back home</span><strong>Set the lights</strong>Ask AURA to dim a connected den lamp to 60%.</a>
       </div>
     </div>
   </section>
@@ -214,7 +245,7 @@
       </details>
       <details>
         <summary>Where can I use it?</summary>
-        <p>Use the console on your computer, ask a question on an Android phone or bring directions and music to a compatible car display. The cinematic dashboard lets you move the core and choose which widgets stay visible.</p>
+        <p>Use AURA on Android, Windows, macOS and Linux. The car dashboard requires the Android companion and a receiver with wireless Android Auto. <a href="#devices">Check device compatibility</a>.</p>
         <a class="more" href="#in-action" data-scene="car">See the dashboard <svg aria-hidden="true"><use href="#triangle"/></svg></a>
       </details>
       <details>
