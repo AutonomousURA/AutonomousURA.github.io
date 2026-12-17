@@ -13,8 +13,8 @@
   <meta property="og:image" content="https://autonomousura.github.io/media/spiral.jpg">
   <link rel="icon" href="mark.svg">
   <link rel="preload" href="fonts/sora-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="site.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="site.js?v=3" defer></script>
 </head>
 <body id="top">
 <a href="#in-action" class="skip">Skip to recordings</a>
@@ -103,7 +103,7 @@
   <section class="wrap chapter" id="in-action">
     <div class="label eyebrow">01 &nbsp; / &nbsp; In action</div>
     <h2>What can I <em>ask?</em></h2>
-    <div class="show">
+    <div class="show" id="cinema">
       <div class="copy">
         <div class="counter"><span id="number">01 / 10</span><div>
           <button class="round prev" aria-label="Previous demo"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
@@ -111,32 +111,47 @@
         </div></div>
         <div aria-live="polite" aria-atomic="true" id="description">
           <h3>“How long until we get there?”</h3>
-          <p>AURA keeps the next turn and your music in view while you ask about your arrival time.</p>
+          <p>Watch the speedometer sweep around the Galaxy. Your next turn and music stay in view while AURA answers.</p>
           <p id="needs"></p>
         </div>
       </div>
       <div class="screen" id="screen">
-        <video id="clip" playsinline muted loop poster="media/cinema.jpg?v=2" preload="none" aria-describedby="description"></video>
+        <video id="clip" playsinline muted loop poster="media/cinema.jpg?v=3" preload="none" aria-describedby="description"></video>
         <div class="controls">
           <button id="play" aria-label="Play demo"><svg aria-hidden="true"><use href="#triangle"/></svg></button>
-          <progress aria-label="Demo progress" max="100" value="0"></progress>
+          <input id="seek" type="range" aria-label="Seek in recording" min="0" max="1" step="0.1" value="0" disabled>
+          <span class="time" aria-hidden="true"><span id="elapsed">0:00</span><span id="duration"></span></span>
           <button id="full" aria-label="View fullscreen"><svg aria-hidden="true"><use href="#expand"/></svg></button>
         </div>
       </div>
       <div class="chooser" role="group" aria-label="Choose a recording"></div>
     </div>
     <p class="fine">Recorded in the AURA interface with simulated devices and sample data. All demos are silent.</p>
-    <noscript><p><a href="media/cinema.mp4">Play the dashboard recording</a></p></noscript>
+    <noscript><p><a href="media/cinema.mp4?v=3">Play the dashboard recording</a></p></noscript>
   </section>
   <section id="cores" class="wrap chapter">
     <div class="label eyebrow">02 &nbsp; / &nbsp; Cores</div>
     <h2>Choose your <em>core.</em></h2>
-    <p class="lead">The core is the part of AURA you see listening, thinking and speaking. Explore all eighteen designs.</p>
+    <p class="lead">The core is the part of AURA you see listening, thinking and speaking. Pick a design to watch it respond, or choose a moment to hold it still.</p>
     <div id="gallery" aria-label="Core designs"></div>
     <dialog id="detail" aria-labelledby="chosen">
-      <button id="close" aria-label="Close preview" autofocus>×</button>
-      <img id="large" width="288" height="288" alt="">
-      <h3 id="chosen"></h3>
+      <div class="core-head">
+        <button id="core-play" aria-label="Play core preview"><svg aria-hidden="true"><use href="#triangle"/></svg></button>
+        <span id="core-count"></span>
+        <button id="close" aria-label="Close preview" autofocus>×</button>
+      </div>
+      <div class="core-stage">
+        <img id="large" width="432" height="432" alt="">
+        <video id="core-film" width="432" height="432" playsinline muted preload="metadata" aria-hidden="true"></video>
+      </div>
+      <div class="core-title">
+        <button class="round" id="earlier" aria-label="Previous core"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <h3 id="chosen" aria-live="polite"></h3>
+        <button class="round" id="later" aria-label="Next core"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <div id="phases" role="group" aria-label="Pause at a moment">
+        <button>Idle</button><button>Listening</button><button>Thinking</button><button>Speaking</button>
+      </div>
     </dialog>
     <a class="more" href="#in-action" id="preview">See cores in motion <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </section>

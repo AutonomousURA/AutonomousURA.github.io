@@ -5,6 +5,9 @@ const clip = $('#clip');
 const format = sky.canPlayType('video/mp4; codecs="avc1.640028"') ? '.mp4' : '.webm';
 const screenBox = $('#screen');
 const play = $('#play');
+const seek = $('#seek');
+const elapsed = $('#elapsed');
+const duration = $('#duration');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const dataSaver = navigator.connection?.saveData;
 let animated = !reduce.matches && !dataSaver;
@@ -14,7 +17,7 @@ let visibleSky = false;
 let visibleDemo = false;
 
 const demos = [
-  ['cinema','Cinema','“How long until we get there?”','AURA keeps the next turn and your music in view while you ask about your arrival time.'],
+  ['cinema','Cinema','“How long until we get there?”','Watch the speedometer sweep around the Galaxy. Your next turn and music stay in view while AURA answers.'],
   ['phone','Phone','“What’s on today?”','A morning meeting and dinner plans appear on a timeline. Open the app menu to see what else you can do.'],
   ['voice','Home','“Dim the den lamp to 60%.”','AURA checks the connected light and confirms the change in the conversation.'],
   ['answer','Energy','“How much power did we use?”','AURA compares household demand with rooftop solar on a chart and explains the evening peak.'],
@@ -26,7 +29,7 @@ const demos = [
   ['themes','Appearance','“Can I change the look?”','Preview the Aurora, Bonsai and Black hole cores in the same space where you talk to AURA.']
 ];
 const context = {
-  cinema:'Uses the cinematic dashboard with navigation and music enabled.',
+  cinema:'In Cinema, open Widgets and tap the core to move the speedometer onto it.',
   phone:'Uses a connected calendar on the phone.',
   voice:'Requires a compatible light connected to AURA.',
   answer:'Uses readings from a home energy meter and solar inverter.',
@@ -49,7 +52,7 @@ function icon(button, playing, label) {
   button.querySelector('use').setAttribute('href',playing ? '#pause' : '#triangle');
 }
 function playback() {
-  const pageOpen = !document.hidden;
+  const pageOpen = !document.hidden && !$('#detail').open;
   document.documentElement.classList.toggle('still', !animated);
   if (visibleSky && animated && pageOpen) {
     if (!sky.hasAttribute('src')) sky.src = (matchMedia('(max-width: 760px)').matches ? 'media/compact' : 'media/spiral') + format + '?v=2';
@@ -62,7 +65,7 @@ function playback() {
   } else sky.pause();
   icon($('#motion'),animated,'animation');
   if (runDemo && visibleDemo && pageOpen) {
-    if (!clip.hasAttribute('src')) clip.src = 'media/' + demos[index][0] + format + '?v=2';
+    if (!clip.hasAttribute('src')) clip.src = 'media/' + demos[index][0] + format + '?v=3';
     clip.play().catch(error => {
       if (error.name !== 'AbortError') icon(play,false,'demo');
     });
@@ -78,9 +81,9 @@ function choose(i) {
   Array.from($('.chooser').children).forEach((tab,j) => tab.setAttribute('aria-pressed', j===index));
   clip.pause();
   clip.removeAttribute('src');
-  clip.poster = 'media/'+file+'.jpg?v=2';
+  clip.poster = 'media/'+file+'.jpg?v=3';
   clip.load();
-  $('progress').value = 0;
+  refreshTime(0,0);
   screenBox.classList.toggle('portrait',file==='phone');
   playback();
 }
@@ -93,13 +96,16 @@ demos.forEach(([,name],i) => {
 $('.prev').onclick = () => choose(index-1);
 $('.next').onclick = () => choose(index+1);
 $('.show').addEventListener('keydown',event=>{
-  if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+  if (event.target === seek || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
   event.preventDefault();
   choose(index+(event.key==='ArrowRight'?1:-1));
   if (event.target.closest('.chooser')) $('.chooser').children[index].focus();
 });
 let touch;
-screenBox.ontouchstart = event => { touch = event.touches[0]; };
+screenBox.ontouchstart = event => {
+  touch = event.touches.length === 1 && event.target === clip ? event.touches[0] : null;
+};
+screenBox.ontouchcancel = () => { touch = null; };
 screenBox.ontouchend = event => {
   if (!touch) return;
   const dx = event.changedTouches[0].clientX - touch.clientX;
@@ -110,7 +116,25 @@ screenBox.ontouchend = event => {
 play.onclick = () => { runDemo = clip.paused; playback(); };
 clip.onplay = () => icon(play,true,'demo');
 clip.onpause = () => icon(play,false,'demo');
-clip.ontimeupdate = () => { $('progress').value = clip.duration ? 100*clip.currentTime/clip.duration : 0; };
+function timeLabel(seconds) {
+  return Math.floor(seconds / 60) + ':' + pad(Math.floor(seconds % 60));
+}
+function refreshTime(at, end) {
+  const ready = Number.isFinite(end) && end > 0;
+  seek.disabled = !ready;
+  seek.max = ready ? end : 1;
+  seek.value = ready ? at : 0;
+  seek.style.setProperty('--played', (ready ? 100*at/end : 0) + '%');
+  elapsed.textContent = timeLabel(at);
+  duration.textContent = ready ? ' / ' + timeLabel(end) : '';
+  seek.setAttribute('aria-valuetext',ready ? timeLabel(at)+' of '+timeLabel(end) : 'Press play to load the recording');
+}
+clip.onloadedmetadata = clip.ontimeupdate = () => refreshTime(clip.currentTime,clip.duration);
+seek.oninput = () => {
+  if (!Number.isFinite(clip.duration)) return;
+  clip.currentTime = Math.min(seek.valueAsNumber, clip.duration);
+  refreshTime(clip.currentTime,clip.duration);
+};
 const full = $('#full');
 function fullLabel() {
   full.setAttribute('aria-label', document.fullscreenElement || screenBox.classList.contains('expanded') ? 'Exit fullscreen' : 'View fullscreen');
@@ -143,27 +167,136 @@ const watch = new IntersectionObserver(entries => {
 });
 [sky,screenBox,...document.querySelectorAll('.chapter')].forEach(el=>watch.observe(el));
 choose(0);
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#cinema' && index !== 0) choose(0);
+});
 
 const designs = ['Galaxy','Black hole','Bonsai','Aurora','Reactor','Geode','Möbius','Ferrofluid','Orrery','Storm','Hourglass','Ink','Medusa','Mycelium','Lantern','Chladni plate','Forge','Mercury'];
+const detail = $('#detail');
+const film = $('#core-film');
+const motion = $('#core-play');
+const gallery = $('#gallery');
+const phases = [...$('#phases').children];
+const timings = [0,1.5,3.1,4.3,185/30];
+const slug = name => name.toLowerCase().replace('ö','o').replace(' ','-');
+let selected = 0;
+let running = false;
+let seekTo = null;
+function markPhase() {
+  const at = film.currentTime;
+  const phase = timings.findLastIndex(t=>at>=t);
+  const active = phase===4 ? 0 : Math.max(phase,0);
+  phases.forEach((button,i)=>button.setAttribute('aria-pressed',i===active));
+}
+function playCore() {
+  if (!detail.open || document.hidden || (!running && seekTo === null)) return;
+  if (!film.hasAttribute('src')) film.src = 'cores/'+slug(designs[selected])+format+'?v=3';
+  if (running) film.play().catch(error=>{
+    if (error.name !== 'AbortError') {
+      running = false;
+      icon(motion,false,'core preview');
+    }
+  });
+}
+function selectCore(i) {
+  selected = (i+designs.length)%designs.length;
+  const name = designs[selected];
+  Array.from(gallery.children).forEach((b,j)=>b.setAttribute('aria-pressed',j===selected));
+  film.pause();
+  film.removeAttribute('src');
+  film.load();
+  seekTo = null;
+  $('#large').src = gallery.children[selected].querySelector('img').src;
+  $('#chosen').textContent = name;
+  $('#core-count').textContent = pad(selected+1)+' / '+designs.length;
+  detail.classList.remove('started');
+  if (!detail.open) detail.showModal();
+  playback();
+  running = animated;
+  markPhase();
+  playCore();
+}
 designs.forEach((name,i)=>{
   const item = document.createElement('button');
   const art = new Image(288,288);
-  art.src = 'cores/'+name.toLowerCase().replace('ö','o').replace(' ','-')+'.webp?v=2';
+  art.src = 'cores/'+slug(name)+'.webp?v=3';
   art.loading = 'lazy';
   art.alt = '';
-  item.append(art, name);
+  item.append(art,name);
   item.setAttribute('aria-pressed',i===0);
-  item.onclick = () => {
-    $('#gallery button[aria-pressed=true]').setAttribute('aria-pressed',false);
-    item.setAttribute('aria-pressed',true);
-    $('#chosen').textContent = name;
-    $('#large').src = art.src;
-    $('#detail').showModal();
-  };
-  $('#gallery').append(item);
+  item.setAttribute('aria-haspopup','dialog');
+  item.onclick = () => selectCore(i);
+  gallery.append(item);
 });
-$('#detail').onclick = e => { if(e.target===$('#detail')) $('#detail').close(); };
-$('#close').onclick = () => $('#detail').close();
+function showMoment(i) {
+  seekTo = timings[i] + .43;
+  running = false;
+  film.pause();
+  playCore();
+  if (film.readyState>=1) moveToMoment();
+  else film.load();
+}
+function moveToMoment() {
+  if (seekTo === null) return;
+  film.currentTime = seekTo;
+  markPhase();
+  seekTo = null;
+}
+film.onloadedmetadata = moveToMoment;
+film.onplaying = film.onseeked = () => {
+  if (film.readyState>=2) detail.classList.add('started');
+  markPhase();
+};
+film.ontimeupdate = markPhase;
+film.onplay = () => icon(motion,true,'core preview');
+film.onpause = () => icon(motion,false,'core preview');
+film.onended = () => { running=false; };
+film.onerror = () => {
+  running = false;
+  detail.classList.remove('started');
+  icon(motion,false,'core preview');
+};
+phases.forEach((button,i)=>button.onclick=()=>showMoment(i));
+motion.onclick = () => {
+  running = film.paused;
+  if (running) {
+    seekTo = null;
+    if (film.ended) film.currentTime = 0;
+    playCore();
+  } else film.pause();
+};
+$('#earlier').onclick=()=>selectCore(selected-1);
+$('#later').onclick=()=>selectCore(selected+1);
+detail.onkeydown = event => {
+  if (event.key!=='ArrowRight' && event.key!=='ArrowLeft') return;
+  event.preventDefault();
+  selectCore(selected+(event.key==='ArrowRight'?1:-1));
+};
+detail.onclick = event => {
+  if (event.target!==detail) return;
+  const rect=detail.getBoundingClientRect();
+  if (event.clientX<rect.left || event.clientX>rect.right || event.clientY<rect.top || event.clientY>rect.bottom) detail.close();
+};
+detail.onclose = () => {
+  running = false;
+  film.pause();
+  film.removeAttribute('src');
+  film.load();
+  detail.classList.remove('started');
+  playback();
+};
+document.addEventListener('visibilitychange',()=>{
+  if (!detail.open) return;
+  if (document.hidden) film.pause();
+  else if (running) playCore();
+});
+reduce.addEventListener('change',()=>{
+  if (reduce.matches) {
+    running = false;
+    film.pause();
+  }
+});
+$('#close').onclick = () => detail.close();
 $('#preview').onclick = () => choose(demos.length-1);
 
 // Paint a still sky behind the film once per viewport size.
