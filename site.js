@@ -81,13 +81,25 @@ function playback() {
     });
   } else orb.pause();
 }
+// Let the browser size this row to the longest translation at the current width.
+const descriptions = $('.descriptions');
+for (const [file,,heading,description] of demos) {
+  const sample = $('#description').cloneNode(true);
+  sample.removeAttribute('id');
+  sample.removeAttribute('aria-live');
+  sample.setAttribute('aria-hidden','true');
+  sample.querySelector('h3').textContent = heading;
+  sample.querySelector('p').textContent = description;
+  sample.querySelector('.needs').textContent = context[file];
+  descriptions.append(sample);
+}
 function choose(i) {
   index = (i + demos.length) % demos.length;
   const [file,,heading,description] = demos[index];
   $('#number').textContent = pad(index+1)+' / '+demos.length;
-  $('h3').textContent = heading;
+  $('#description h3').textContent = heading;
   $('#description p').textContent = description;
-  $('#needs').textContent = context[file];
+  $('#description .needs').textContent = context[file];
   Array.from($('.chooser').children).forEach((tab,j) => tab.setAttribute('aria-pressed', j===index));
   clip.pause();
   clip.removeAttribute('src');
@@ -106,7 +118,7 @@ demos.forEach(([,name],i) => {
 $('.prev').onclick = () => choose(index-1);
 $('.next').onclick = () => choose(index+1);
 $('.show').addEventListener('keydown',event=>{
-  if (event.target === seek || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+  if (event.altKey || event.ctrlKey || event.metaKey || event.target === seek || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
   event.preventDefault();
   choose(index+(event.key==='ArrowRight'?1:-1));
   if (event.target.closest('.chooser')) $('.chooser').children[index].focus();
@@ -164,7 +176,11 @@ document.addEventListener('fullscreenchange',fullLabel);
 document.addEventListener('keydown',e=>{
   if (e.key==='Escape') { screenBox.classList.remove('expanded'); fullLabel(); }
 });
-$('#motion').onclick = () => { animated = !animated; runOrb = runDemo = animated; playback(); };
+$('#motion').onclick = () => {
+  motionAllowed = animated = !animated;
+  if (!animated) { running = false; film.pause(); }
+  runOrb = runDemo = animated; playback();
+};
 reduce.addEventListener('change',()=>{ animated = !reduce.matches && !dataSaver; runOrb = runDemo = animated; playback(); });
 document.addEventListener('visibilitychange',playback);
 const watch = new IntersectionObserver(entries => {
@@ -187,6 +203,8 @@ window.addEventListener('hashchange', () => {
 
 const designs = ['Galaxy','Black hole','Bonsai','Aurora','Reactor','Geode','Möbius','Ferrofluid','Orrery','Storm','Hourglass','Ink','Medusa','Mycelium','Lantern','Chladni plate','Forge','Mercury'];
 const detail = $('#detail');
+const dock = $('#dock');
+const inspector = $('#inspector');
 const film = $('#core-film');
 const motion = $('#core-play');
 const gallery = $('#gallery');
@@ -196,39 +214,61 @@ const slug = name => name.toLowerCase().replace('ö','o').replace(' ','-');
 let selected = 0;
 let running = false;
 let seekTo = null;
+let inView = false;
+let motionAllowed = animated;
+let heldPhase = null;
+function updatePlayLabel() {
+  const playing = !film.paused && running;
+  const label = playing ? 'Pause' : heldPhase !== null || film.currentTime>0 ? 'Resume' : 'Play';
+  motion.querySelector('span').textContent = label;
+  motion.querySelector('use').setAttribute('href',playing ? '#pause' : '#triangle');
+  motion.setAttribute('aria-label',label+' core preview');
+}
+function stopFilm() {
+  running = false;
+  seekTo = null;
+  film.pause();
+  film.removeAttribute('src');
+  film.load();
+  inspector.classList.remove('started');
+  updatePlayLabel();
+}
 function markPhase() {
-  const at = film.currentTime;
+  const at = seekTo ?? film.currentTime;
   const phase = timings.findLastIndex(t=>at>=t);
-  const active = phase===4 ? 0 : Math.max(phase,0);
+  const active = heldPhase ?? (phase===4 ? 0 : Math.max(phase,0));
   phases.forEach((button,i)=>button.setAttribute('aria-pressed',i===active));
 }
 function playCore() {
-  if (!detail.open || document.hidden || (!running && seekTo === null)) return;
+  if ((!detail.open && !inView) || document.hidden || (!running && seekTo === null)) return;
   if (!film.hasAttribute('src')) film.src = 'cores/'+slug(designs[selected])+format+'?v=3';
   if (running) film.play().catch(error=>{
     if (error.name !== 'AbortError') {
       running = false;
-      icon(motion,false,'core preview');
+      updatePlayLabel();
     }
   });
 }
-function selectCore(i) {
+function selectCore(i, play = motionAllowed && animated) {
   selected = (i+designs.length)%designs.length;
   const name = designs[selected];
-  Array.from(gallery.children).forEach((b,j)=>b.setAttribute('aria-pressed',j===selected));
-  film.pause();
-  film.removeAttribute('src');
-  film.load();
-  seekTo = null;
-  $('#large').src = gallery.children[selected].querySelector('img').src;
+  Array.from(gallery.children).forEach((button,j)=>{
+    button.setAttribute('aria-pressed',j===selected);
+    button.tabIndex = j===selected ? 0 : -1;
+  });
+  stopFilm();
+  const still = gallery.children[selected].querySelector('img').cloneNode();
+  still.id = 'large';
+  still.loading = 'eager';
+  $('#large').replaceWith(still);
   $('#chosen').textContent = name;
   $('#core-count').textContent = pad(selected+1)+' / '+designs.length;
-  detail.classList.remove('started');
-  if (!detail.open) detail.showModal();
-  playback();
-  running = animated;
-  markPhase();
-  playCore();
+  phases.forEach((button,j)=>button.setAttribute('aria-pressed',j===0));
+  if (heldPhase !== null) showMoment(heldPhase);
+  else {
+    running = play;
+    playCore();
+  }
 }
 designs.forEach((name,i)=>{
   const item = document.createElement('button');
@@ -237,18 +277,27 @@ designs.forEach((name,i)=>{
   art.loading = 'lazy';
   art.alt = '';
   item.append(art,name);
-  item.setAttribute('aria-pressed',i===0);
-  item.setAttribute('aria-haspopup','dialog');
+  item.setAttribute('aria-controls','inspector');
   item.onclick = () => selectCore(i);
   gallery.append(item);
 });
+selectCore(0);
+new IntersectionObserver(([entry])=>{
+  inView = entry.isIntersecting;
+  if (detail.open) return;
+  if (inView) playCore();
+  else film.pause();
+}).observe(dock);
 function showMoment(i) {
+  heldPhase = i;
   seekTo = timings[i] + .43;
   running = false;
   film.pause();
+  updatePlayLabel();
+  markPhase();
   playCore();
   if (film.readyState>=1) moveToMoment();
-  else film.load();
+  else if (film.hasAttribute('src')) film.load();
 }
 function moveToMoment() {
   if (seekTo === null) return;
@@ -258,33 +307,63 @@ function moveToMoment() {
 }
 film.onloadedmetadata = moveToMoment;
 film.onplaying = film.onseeked = () => {
-  if (film.readyState>=2) detail.classList.add('started');
+  if (film.readyState>=2) inspector.classList.add('started');
   markPhase();
 };
 film.ontimeupdate = markPhase;
-film.onplay = () => icon(motion,true,'core preview');
-film.onpause = () => icon(motion,false,'core preview');
-film.onended = () => { running=false; };
+film.onplay = film.onpause = updatePlayLabel;
 film.onerror = () => {
   running = false;
-  detail.classList.remove('started');
-  icon(motion,false,'core preview');
+  inspector.classList.remove('started');
+  updatePlayLabel();
 };
 phases.forEach((button,i)=>button.onclick=()=>showMoment(i));
 motion.onclick = () => {
-  running = film.paused;
+  motionAllowed = running = film.paused;
   if (running) {
-    seekTo = null;
+    heldPhase = null;
     if (film.ended) film.currentTime = 0;
     playCore();
   } else film.pause();
+  updatePlayLabel();
 };
 $('#earlier').onclick=()=>selectCore(selected-1);
 $('#later').onclick=()=>selectCore(selected+1);
-detail.onkeydown = event => {
-  if (event.key!=='ArrowRight' && event.key!=='ArrowLeft') return;
+$('#cores').addEventListener('keydown',event=>{
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  const tile = gallery.contains(event.target);
+  let delta = {ArrowRight:1,ArrowLeft:-1}[event.key];
+  if (tile && ['ArrowDown','ArrowUp'].includes(event.key)) {
+    const columns = getComputedStyle(gallery).gridTemplateColumns.split(' ').length;
+    delta = event.key==='ArrowDown' ? columns : -columns;
+    if (selected+delta<0 || selected+delta>=designs.length) return;
+  }
+  if (!delta) return;
   event.preventDefault();
-  selectCore(selected+(event.key==='ArrowRight'?1:-1));
+  const phase = phases.indexOf(event.target);
+  if (phase>=0) {
+    const i = (phase+delta+phases.length)%phases.length;
+    phases[i].focus();
+    showMoment(i);
+  } else {
+    selectCore(selected+delta);
+    if (tile) gallery.children[selected].focus();
+  }
+});
+// Keep a single selection and player in both views. Older browsers may
+// pause playback when reparenting, so resume from the same position.
+function placeViewer(parent) {
+  if (parent.moveBefore) parent.moveBefore(inspector,null);
+  else parent.append(inspector);
+}
+$('#preview').onclick = () => {
+  dock.style.height = dock.offsetHeight+'px';
+  placeViewer(detail);
+  detail.showModal();
+  $('#close').focus({preventScroll:true});
+  playback();
+  if (!film.hasAttribute('src') && animated && motionAllowed) running = true;
+  playCore();
 };
 detail.onclick = event => {
   if (event.target!==detail) return;
@@ -292,26 +371,25 @@ detail.onclick = event => {
   if (event.clientX<rect.left || event.clientX>rect.right || event.clientY<rect.top || event.clientY>rect.bottom) detail.close();
 };
 detail.onclose = () => {
-  running = false;
-  film.pause();
-  film.removeAttribute('src');
-  film.load();
-  detail.classList.remove('started');
+  placeViewer(dock);
+  dock.style.height = '';
+  $('#preview').focus({preventScroll:true});
   playback();
+  if (inView) playCore();
+  else film.pause();
 };
 document.addEventListener('visibilitychange',()=>{
-  if (!detail.open) return;
   if (document.hidden) film.pause();
-  else if (running) playCore();
+  else playCore();
 });
 reduce.addEventListener('change',()=>{
+  motionAllowed = animated;
   if (reduce.matches) {
     running = false;
     film.pause();
   }
 });
 $('#close').onclick = () => detail.close();
-$('#preview').onclick = () => choose(demos.length-1);
 
 // Paint a still sky behind the film once per viewport size.
 const dust = $('#dust');

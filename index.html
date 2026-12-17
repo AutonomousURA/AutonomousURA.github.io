@@ -27,8 +27,8 @@
   <meta name="twitter:image:alt" content="AURA, a personal AI assistant for your phone, home and car, beside its luminous spiral galaxy.">
   <link rel="icon" href="mark.svg">
   <link rel="preload" href="fonts/sora-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=5">
-  <script src="site.js?v=5" defer></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script src="site.js?v=6" defer></script>
 </head>
 <body id="top">
 <a href="#in-action" class="skip">Skip to recordings</a>
@@ -123,10 +123,12 @@
           <button class="round prev" aria-label="Previous demo"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
           <button class="round next" aria-label="Next demo"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
         </div></div>
-        <div aria-live="polite" aria-atomic="true" id="description">
+        <div class="descriptions">
+          <div aria-live="polite" aria-atomic="true" id="description">
           <h3>“How long until we get there?”</h3>
           <p>Watch the speedometer sweep around the Galaxy. Your next turn and music stay in view while AURA answers.</p>
-          <p id="needs"></p>
+          <p class="needs"></p>
+          </div>
         </div>
       </div>
       <div class="screen" id="screen">
@@ -165,28 +167,37 @@
   <section id="cores" class="wrap chapter">
     <div class="label eyebrow">03 &nbsp; / &nbsp; Cores</div>
     <h2>Choose your <em>core.</em></h2>
-    <p class="lead">The core is the part of AURA you see listening, thinking and speaking. Pick a design to watch it respond, or choose a moment to hold it still.</p>
-    <div id="gallery" aria-label="Core designs"></div>
-    <dialog id="detail" aria-labelledby="chosen">
-      <div class="core-head">
-        <button id="core-play" aria-label="Play core preview"><svg aria-hidden="true"><use href="#triangle"/></svg></button>
-        <span id="core-count"></span>
-        <button id="close" aria-label="Close preview" autofocus>×</button>
+    <p class="lead">Select a design to preview it here. Tap Idle, Listening, Thinking or Speaking to pause there. Choose Resume to keep watching.</p>
+    <div class="collection">
+      <div id="dock">
+        <div id="inspector">
+          <div class="counter">
+            <span id="core-count">01 / 18</span>
+            <div>
+              <button class="round" id="earlier" aria-label="Previous core"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+              <button class="round" id="later" aria-label="Next core"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            </div>
+          </div>
+          <div class="core-stage">
+            <img id="large" width="432" height="432" alt="">
+            <video id="core-film" width="432" height="432" playsinline muted loop preload="none" aria-hidden="true"></video>
+          </div>
+          <div class="core-title">
+            <h3 id="chosen" aria-live="polite">Galaxy</h3>
+            <div>
+              <button id="core-play" aria-label="Play core preview"><svg aria-hidden="true"><use href="#triangle"/></svg><span>Play</span></button>
+              <button id="preview" aria-haspopup="dialog" aria-label="Enlarge core preview" title="Enlarge preview"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+              <button id="close" aria-label="Close preview">×</button>
+            </div>
+          </div>
+          <div id="phases" role="group" aria-label="Pause the preview at a voice state">
+            <button title="Pause at Idle">Idle</button><button title="Pause at Listening">Listening</button><button title="Pause at Thinking">Thinking</button><button title="Pause at Speaking">Speaking</button>
+          </div>
+        </div>
       </div>
-      <div class="core-stage">
-        <img id="large" width="432" height="432" alt="">
-        <video id="core-film" width="432" height="432" playsinline muted preload="metadata" aria-hidden="true"></video>
-      </div>
-      <div class="core-title">
-        <button class="round" id="earlier" aria-label="Previous core"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-        <h3 id="chosen" aria-live="polite"></h3>
-        <button class="round" id="later" aria-label="Next core"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-      </div>
-      <div id="phases" role="group" aria-label="Pause at a moment">
-        <button>Idle</button><button>Listening</button><button>Thinking</button><button>Speaking</button>
-      </div>
-    </dialog>
-    <a class="more" href="#in-action" id="preview">See cores in motion <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <div id="gallery" role="group" aria-label="Core designs"></div>
+    </div>
+    <dialog id="detail" aria-labelledby="chosen"></dialog>
   </section>
   <section class="chapter wrap" id="about">
     <div class="label eyebrow">04 &nbsp; / &nbsp; About</div>
@@ -199,12 +210,12 @@
       <details open>
         <summary>What can I ask AURA to do?</summary>
         <p>Try “Find the confirmation email and check the departure time.” AURA can use connected tools together. You can review the steps and change the plan before it runs.</p>
-        <a class="more" href="#in-action" data-scene="setup">Explore connections <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="more" href="#in-action" data-scene="setup">Explore connections <svg aria-hidden="true"><use href="#triangle"/></svg></a>
       </details>
       <details>
         <summary>Where can I use it?</summary>
         <p>Use the console on your computer, ask a question on an Android phone or bring directions and music to a compatible car display. The cinematic dashboard lets you move the core and choose which widgets stay visible.</p>
-        <a class="more" href="#in-action" data-scene="car">See the dashboard <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="more" href="#in-action" data-scene="car">See the dashboard <svg aria-hidden="true"><use href="#triangle"/></svg></a>
       </details>
       <details>
         <summary>Can AURA see my screen?</summary>
@@ -213,12 +224,12 @@
       <details>
         <summary>Can I use a local model?</summary>
         <p>Yes. You can choose a local model on supported hardware. Connected services still need access to their own accounts, and a cloud model receives the requests you send to it.</p>
-        <a class="more" href="#in-action" data-scene="board">See model activity <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="more" href="#in-action" data-scene="board">See model activity <svg aria-hidden="true"><use href="#triangle"/></svg></a>
       </details>
       <details>
         <summary>What happens before an action runs?</summary>
         <p>Permissions vary by tool. When a request needs approval, AURA shows the proposed action and its impact. You can decline, ask why or confirm. Some changes can’t be undone.</p>
-        <a class="more" href="#in-action" data-scene="approval">See an approval <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="more" href="#in-action" data-scene="approval">See an approval <svg aria-hidden="true"><use href="#triangle"/></svg></a>
       </details>
     </div>
   </section>
