@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AURA · Your personal AI assistant</title>
+  <meta name="description" content="Meet AURA, a personal AI assistant for your phone, home and car. Watch the reveal, explore the dashboard and see what happens when you ask AURA for help.">
+  <meta name="theme-color" content="#05050b">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta property="og:title" content="Meet AURA">
+  <meta property="og:description" content="A personal AI assistant for your phone, home and car.">
+  <meta property="og:image" content="https://autonomousura.github.io/media/spiral.jpg">
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" href="fonts/sora-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+<a href="#in-action" class="skip">Skip to recordings</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="triangle" viewBox="0 0 24 24"><path d="M6 4.5q0-1 1-.5l13 7.3q1.1.7 0 1.4L7 20q-1 .5-1-.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+</svg>
+<header class="wrap">
+  <a class="brand" href="#top" aria-label="AURA home"><img src="mark.svg" alt="" width="38" height="38">AURA</a>
+  <nav aria-label="Main"><a href="#in-action">In action</a><a href="#cores">Cores</a><a href="#about">About</a></nav>
+  <a class="external" href="https://www.youtube.com/watch?v=8Au24ALXYPw" target="_blank" rel="noopener noreferrer">YouTube <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</header>
+<main>
+  <section class="hero" aria-label="Introducing AURA">
+    <canvas aria-hidden="true" id="dust"></canvas>
+    <div class="galaxy" aria-hidden="true">
+      <video id="sky" loop muted playsinline preload="none" poster="media/spiral.jpg"></video>
+    </div>
+    <div class="intro wrap">
+      <h1>
+        <span class="sr">AURA</span>
+        <svg class="word" aria-hidden="true" viewBox="0 0 552 102" fill="none">
+          <defs><linearGradient id="light" x2=".1" y2="1"><stop stop-color="white"/><stop offset=".62" stop-color="#fdfaff"/><stop offset="1" stop-color="#d4cbe9"/></linearGradient></defs>
+          <path d="M4 99 56 5l52 94M154 2v53c0 26 17 42 45 42s45-16 45-42V2M308 99V6h56c19 0 31 10 31 27s-13 27-31 27h-38m38 0 35 39M444 99l52-94 52 94" stroke="url(#light)" stroke-width="7.5" stroke-linejoin="round"/>
+        </svg>
+      </h1>
+      <p>A personal AI assistant for your phone,<br class="wide"> your home and the road.</p>
+      <div class="actions">
+        <a class="primary" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=8Au24ALXYPw"><svg aria-hidden="true"><use href="#triangle"/></svg>Watch the reveal</a>
+        <a href="#in-action" class="more">See it in action <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="rail wrap">
+      <a href="#in-action" class="eyebrow"><i aria-hidden="true"></i> Scroll to explore</a>
+      <button id="motion" class="eyebrow" aria-label="Pause animation"><span>Galaxy</span><svg aria-hidden="true"><use href="#pause"/></svg></button>
+    </div>
+  </section>
+  <section class="wrap chapter" id="in-action">
+    <div class="label eyebrow">01 &nbsp; / &nbsp; In action</div>
+    <h2>What can I <em>ask?</em></h2>
+    <div class="show">
+      <div class="copy">
+        <div class="counter"><span id="number">01 / 10</span><div>
+          <button class="round prev" aria-label="Previous demo"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="round next" aria-label="Next demo"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div></div>
+        <div aria-live="polite" aria-atomic="true" id="description">
+          <h3>“How long until we get there?”</h3>
+          <p>AURA keeps the next turn and your music in view while you ask about your arrival time.</p>
+        </div>
+      </div>
+      <div class="screen" id="screen">
+        <video id="clip" playsinline muted loop poster="media/cinema.jpg" preload="none" aria-describedby="description"></video>
+        <div class="controls">
+          <button id="play" aria-label="Play demo"><svg aria-hidden="true"><use href="#triangle"/></svg></button>
+          <progress aria-label="Demo progress" max="100" value="0"></progress>
+          <button id="full" aria-label="View fullscreen"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+        </div>
+      </div>
+      <div class="chooser" role="group" aria-label="Choose a recording"></div>
+    </div>
+    <p class="fine">Recorded in the AURA interface with simulated devices and sample data. All demos are silent.</p>
+    <noscript><p><a href="media/cinema.mp4">Play the dashboard recording</a></p></noscript>
+  </section>
+  <section id="cores" class="wrap chapter">
+    <div class="label eyebrow">02 &nbsp; / &nbsp; Cores</div>
+    <h2>Choose your <em>core.</em></h2>
+    <p class="lead">The core is the part of AURA you see listening, thinking and speaking. Explore all eighteen designs.</p>
+    <div id="gallery" aria-label="Core designs"></div>
+    <dialog id="detail" aria-labelledby="chosen">
+      <button id="close" aria-label="Close preview" autofocus>×</button>
+      <img id="large" width="288" height="288" alt="">
+      <h3 id="chosen"></h3>
+    </dialog>
+    <a class="more" href="#in-action" id="preview">See cores in motion <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </section>
+  <section class="chapter wrap" id="about">
+    <div class="label eyebrow">03 &nbsp; / &nbsp; About</div>
+    <h2>Meet <em>AURA.</em></h2>
+    <div>
+      <p>AURA is a voice and text assistant. Ask about your day on your phone, see how much power your home used on your computer, or get directions in the car.</p>
+      <p>Choose your AI model and the accounts you connect. When an action needs approval, you can review what will change and decide whether to go ahead.</p>
+      <a class="more" href="https://www.youtube.com/watch?v=8Au24ALXYPw" target="_blank" rel="noopener noreferrer">Watch the reveal on YouTube <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img src="mark.svg" alt="" width="36" height="36">AURA</a><a href="#top" class="more">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a></footer>
+</body>
+</html>

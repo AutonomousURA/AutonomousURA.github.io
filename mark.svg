@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+ <defs><linearGradient id="silver" x2="0.6" y2="1"><stop stop-color="#fffcfe"/><stop offset="1" stop-color="#b6a2fa"/></linearGradient></defs>
+ <g stroke="url(#silver)" transform="rotate(-33 24 24)">
+ <ellipse cx="24" cy="24" rx="22.5" ry="10" stroke-width="1.6"/>
+ <circle cx="24" cy="24" r="16.5" opacity=".79" stroke-width="1.25"/>
+ </g>
+ <path fill="url(#silver)" d="M24 9c1 12 3 14 13 15-10 1-12 3-13 15-1-12-3-14-13-15 10-1 12-3 13-15"/>
+</svg>
