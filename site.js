@@ -357,3 +357,38 @@ window.addEventListener('resize',()=>{
   clearTimeout(timer);
   timer=setTimeout(paint,180);
 });
+
+const share = $('#share');
+const shareUrl = $('link[rel="canonical"]').href;
+const help = $('.share-help');
+let shareTimer;
+share.hidden = false;
+share.onclick = async () => {
+  clearTimeout(shareTimer);
+  $('#share span').textContent = 'Share';
+  $('#share-state').textContent = '';
+  help.hidden = true;
+  if (navigator.share) {
+    try {
+      await navigator.share({title:document.title, url:shareUrl});
+      return;
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(shareUrl);
+    $('#share span').textContent = 'Copied';
+    $('#share-state').textContent = 'Link copied';
+    shareTimer = setTimeout(() => {
+      $('#share span').textContent = 'Share';
+      $('#share-state').textContent = '';
+    },2200);
+  } catch {
+    help.hidden = false;
+    const field = help.querySelector('input');
+    field.value = shareUrl;
+    field.focus();
+    field.select();
+  }
+};

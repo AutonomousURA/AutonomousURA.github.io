@@ -8,13 +8,27 @@
   <meta name="theme-color" content="#05050b">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
-  <meta property="og:title" content="Meet AURA">
-  <meta property="og:description" content="A personal AI assistant for your phone, home and car.">
-  <meta property="og:image" content="https://autonomousura.github.io/media/spiral.jpg">
+  <link rel="canonical" href="https://autonomousura.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AURA">
+  <meta property="og:url" content="https://autonomousura.github.io/">
+  <meta property="og:title" content="AURA · Your personal AI assistant">
+  <meta property="og:description" content="Check your calendar, dim the lights or find your way home. See AURA in action on your phone, at home and on the road.">
+  <meta property="og:image" content="https://autonomousura.github.io/media/aura-share.jpg">
+  <meta property="og:image:secure_url" content="https://autonomousura.github.io/media/aura-share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AURA, a personal AI assistant for your phone, home and car, beside its luminous spiral galaxy.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AURA · Your personal AI assistant">
+  <meta name="twitter:description" content="Check your calendar, dim the lights or find your way home. See AURA in action on your phone, at home and on the road.">
+  <meta name="twitter:image" content="https://autonomousura.github.io/media/aura-share.jpg">
+  <meta name="twitter:image:alt" content="AURA, a personal AI assistant for your phone, home and car, beside its luminous spiral galaxy.">
   <link rel="icon" href="mark.svg">
   <link rel="preload" href="fonts/sora-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="site.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="site.js?v=4" defer></script>
 </head>
 <body id="top">
 <a href="#in-action" class="skip">Skip to recordings</a>
@@ -190,6 +204,14 @@
     </div>
   </section>
 </main>
-<footer class="wrap"><a class="brand" href="#top"><img src="mark.svg" alt="" width="36" height="36">AURA</a><a href="#top" class="more">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a></footer>
+<footer class="wrap"><a class="brand" href="#top"><img src="mark.svg" alt="" width="36" height="36">AURA</a>
+  <div class="outlets">
+    <a href="https://github.com/AutonomousURA" class="external" rel="noreferrer">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <button id="share" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M6 12H4v9h16v-9h-2"/></svg><span>Share</span></button>
+  </div>
+  <a href="#top" class="more" aria-label="Back to top"><span>Back to top</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  <div class="share-help" hidden><label>Copy this link <input type="url" readonly></label></div>
+  <span class="sr" id="share-state" role="status"></span>
+</footer>
 </body>
 </html>

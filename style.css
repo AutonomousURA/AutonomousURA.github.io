@@ -238,3 +238,22 @@ header a{display:flex;align-items:center;min-height:44px}
  .galaxy{width:min(90vw,55svh);top:29%}
  .intro{margin-bottom:clamp(100px,13svh,132px)}
 }
+
+footer{flex-wrap:wrap;gap:10px}
+.outlets,.outlets a,#share:not([hidden]){display:flex;align-items:center}
+.outlets{gap:clamp(16px,4vw,52px)}
+.outlets a,#share,footer .more{min-height:44px;gap:7px}
+#share svg{transition:transform .24s}
+#share:is(:hover,:focus-visible) svg{transform:translateY(-2px)}
+.share-help{flex-basis:100%;text-align:center}
+.share-help input{background:transparent;border:none;font:inherit;color:var(--accent);width:28ch;max-width:95%;text-align:center}
+@media(max-width:560px){
+ footer .more{width:44px;justify-content:center}
+ footer .more span,footer .external svg{display:none}
+ footer .brand{font-size:12px;gap:6px}
+ footer .brand img{width:26px;height:26px}
+}
+@media(max-width:370px){
+ footer{gap:2px;font-size:13px}
+ .outlets{gap:12px}
+}
